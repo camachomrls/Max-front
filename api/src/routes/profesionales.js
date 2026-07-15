@@ -11,3 +11,4 @@ router.put('/:id', authMiddleware, requireRole('admin'), profesionalCtrl.update)
 router.delete('/:id', authMiddleware, requireRole('admin'), profesionalCtrl.remove);
 
 module.exports = router;
+

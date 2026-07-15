@@ -10,3 +10,4 @@ router.put('/:id', authMiddleware, calificacionCtrl.update);
 router.delete('/:id', authMiddleware, calificacionCtrl.remove);
 
 module.exports = router;
+

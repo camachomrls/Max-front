@@ -15,7 +15,7 @@ const TLPInfo = () => {
     {
       id: 1,
       title: '¿Qué es el TLP?',
-      content: `El Trastorno Límite de la Personalidad (TLP) es un trastorno de salud mental que afecta la forma en que piensas y sientes acerca de ti mismo y de los demás, causando problemas en la vida cotidiana. 
+      content: `El Trastorno Límite de la Personalidad (TLP) es un trastorno de salud mental que afecta la forma en que piensas y sientes acerca de ti mismo y de los demás, causando problemas en la vida cotidiana.
 
 Según el CIE-10, se caracteriza por una marcada predisposición a actuar de manera impulsiva sin considerar las consecuencias, junto con un estado de ánimo inestable.`,
     },
@@ -145,7 +145,7 @@ GIVE (para mantener relaciones):
         <div className="bg-white rounded-lg shadow-xl p-6 md:p-8">
           <div className="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
             <p className="text-gray-700">
-              Esta información está basada en el Manual CIE-10 y el Manual de Terapia Dialéctico Conductual (DBT). 
+              Esta información está basada en el Manual CIE-10 y el Manual de Terapia Dialéctico Conductual (DBT).
               Es para fines educativos y de apoyo. Siempre consulta con tu profesional de salud.
             </p>
           </div>
@@ -169,7 +169,7 @@ GIVE (para mantener relaciones):
                     <ChevronDown className="text-primary flex-shrink-0" size={24} />
                   )}
                 </button>
-                
+
                 {expandedSection === section.id && (
                   <div className="p-4 bg-white">
                     <p className="text-gray-700 whitespace-pre-line leading-relaxed">
@@ -183,11 +183,11 @@ GIVE (para mantener relaciones):
 
           <div className="mt-8 p-6 bg-green-50 rounded-lg border-2 border-green-200">
             <h3 className="text-xl font-bold text-green-800 mb-3">
-              Recuerda 
+              Recuerda
             </h3>
             <p className="text-gray-700">
-              La recuperación es posible. Con tratamiento adecuado, práctica constante de habilidades 
-              y apoyo profesional, muchas personas con TLP logran llevar vidas plenas y satisfactorias. 
+              La recuperación es posible. Con tratamiento adecuado, práctica constante de habilidades
+              y apoyo profesional, muchas personas con TLP logran llevar vidas plenas y satisfactorias.
               Sé paciente y compasivo contigo mismo en este proceso.
             </p>
           </div>
@@ -198,3 +198,4 @@ GIVE (para mantener relaciones):
 };
 
 export default TLPInfo;
+

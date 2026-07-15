@@ -10,3 +10,4 @@ router.put('/:id', authMiddleware, medicacionCtrl.update);
 router.delete('/:id', authMiddleware, medicacionCtrl.remove);
 
 module.exports = router;
+

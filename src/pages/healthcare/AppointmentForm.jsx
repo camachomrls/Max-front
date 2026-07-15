@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
@@ -23,17 +24,16 @@ const AppointmentForm = () => {
   });
 
   useEffect(() => {
-    // Cargar pacientes
-    fetch('/api/pacientes', {
+
+    apiFetch('/api/pacientes', {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.ok ? res.json() : [])
       .then(data => setPatients(data))
       .catch(err => console.error(err));
 
-    // Si es edición, cargar datos de la cita
     if (isEdit) {
-      fetch(`/api/citas/${id}`, {
+      apiFetch(`/api/citas/${id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => res.ok ? res.json() : null)
@@ -55,7 +55,7 @@ const AppointmentForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.paciente_id || !formData.fecha || !formData.hora) {
       Swal.fire('Error', 'Por favor completa todos los campos obligatorios', 'error');
       return;
@@ -73,7 +73,7 @@ const AppointmentForm = () => {
     };
 
     try {
-      const citasDiaRes = await fetch(`/api/citas?fecha_inicio=${formData.fecha}&fecha_fin=${formData.fecha}`, {
+      const citasDiaRes = await apiFetch(`/api/citas?fecha_inicio=${formData.fecha}&fecha_fin=${formData.fecha}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
 
@@ -92,8 +92,8 @@ const AppointmentForm = () => {
 
       const url = isEdit ? `/api/citas/${id}` : '/api/citas';
       const method = isEdit ? 'PUT' : 'POST';
-      
-      const res = await fetch(url, {
+
+      const res = await apiFetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',
@@ -142,7 +142,7 @@ const AppointmentForm = () => {
 
         <div className="bg-white rounded-lg shadow-xl p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Paciente */}
+
             <div>
               <label className="flex items-center gap-2 text-gray-700 font-semibold mb-2">
                 <User size={20} />
@@ -163,7 +163,6 @@ const AppointmentForm = () => {
               </select>
             </div>
 
-            {/* Fecha */}
             <div>
               <label className="flex items-center gap-2 text-gray-700 font-semibold mb-2">
                 <Calendar size={20} />
@@ -178,7 +177,6 @@ const AppointmentForm = () => {
               />
             </div>
 
-            {/* Hora */}
             <div>
               <label className="flex items-center gap-2 text-gray-700 font-semibold mb-2">
                 <Clock size={20} />
@@ -193,7 +191,6 @@ const AppointmentForm = () => {
               />
             </div>
 
-            {/* Motivo */}
             <div>
               <label className="text-gray-700 font-semibold mb-2 block">
                 Motivo de la cita
@@ -207,7 +204,6 @@ const AppointmentForm = () => {
               />
             </div>
 
-            {/* Notas */}
             <div>
               <label className="text-gray-700 font-semibold mb-2 block">
                 Notas adicionales
@@ -221,7 +217,6 @@ const AppointmentForm = () => {
               />
             </div>
 
-            {/* Estado */}
             <div>
               <label className="text-gray-700 font-semibold mb-2 block">
                 Estado
@@ -238,7 +233,6 @@ const AppointmentForm = () => {
               </select>
             </div>
 
-            {/* Botones */}
             <div className="flex gap-4 pt-4">
               <button
                 type="button"
@@ -262,3 +256,4 @@ const AppointmentForm = () => {
 };
 
 export default AppointmentForm;
+

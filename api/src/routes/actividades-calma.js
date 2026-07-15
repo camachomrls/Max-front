@@ -10,3 +10,4 @@ router.put('/:id', authMiddleware, actividadCalmaCtrl.update);
 router.delete('/:id', authMiddleware, actividadCalmaCtrl.remove);
 
 module.exports = router;
+

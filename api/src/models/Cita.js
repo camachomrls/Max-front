@@ -11,9 +11,9 @@ const Cita = sequelize.define('Cita', {
   hora: { type: DataTypes.TIME, allowNull: false },
   motivo: { type: DataTypes.STRING(255) },
   notas: { type: DataTypes.TEXT },
-  estado: { 
-    type: DataTypes.ENUM('pendiente', 'confirmada', 'completada', 'cancelada'), 
-    defaultValue: 'pendiente' 
+  estado: {
+    type: DataTypes.ENUM('pendiente', 'confirmada', 'completada', 'cancelada'),
+    defaultValue: 'pendiente'
   },
   fecha_creacion: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
 }, {
@@ -27,3 +27,4 @@ Paciente.hasMany(Cita, { foreignKey: 'paciente_id' });
 Profesional.hasMany(Cita, { foreignKey: 'profesional_id' });
 
 module.exports = Cita;
+

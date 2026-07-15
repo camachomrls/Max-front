@@ -10,3 +10,4 @@ router.put('/:id', authMiddleware, dashboardCtrl.update);
 router.delete('/:id', authMiddleware, dashboardCtrl.remove);
 
 module.exports = router;
+

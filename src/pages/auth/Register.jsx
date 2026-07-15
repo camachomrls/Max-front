@@ -40,15 +40,15 @@ const Register = () => {
 
   return (
     <div className={`min-h-screen flex items-center justify-center p-4 transition-colors duration-300 ${
-      isDark 
-        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800' 
+      isDark
+        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800'
         : 'bg-gradient-to-br from-blue-50 via-white to-blue-50'
     }`}>
       <button
         onClick={toggleTheme}
         className={`absolute top-4 right-4 p-2 rounded-lg transition-all duration-300 ${
-          isDark 
-            ? 'bg-gray-700 hover:bg-gray-600 text-yellow-400' 
+          isDark
+            ? 'bg-gray-700 hover:bg-gray-600 text-yellow-400'
             : 'bg-gray-200 hover:bg-gray-300 text-gray-600'
         }`}
         title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
@@ -65,8 +65,8 @@ const Register = () => {
         </div>
 
         <div className={`rounded-lg shadow-xl p-8 transition-colors duration-300 ${
-          isDark 
-            ? 'bg-white' 
+          isDark
+            ? 'bg-white'
             : 'bg-white border-2 border-gray-200'
         }`}>
           <h2 className={`text-2xl font-semibold text-center mb-6 ${isDark ? 'text-gray-800' : 'text-gray-700'}`}>
@@ -117,7 +117,7 @@ const Register = () => {
                 }`}
                 required
               />
-              
+
               <input
                 type="number"
                 name="edad"
@@ -303,3 +303,4 @@ const Register = () => {
 };
 
 export default Register;
+

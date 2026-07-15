@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Edit, Trash2, Filter } from 'lucide-react';
@@ -28,11 +29,11 @@ const ManageActivities = () => {
   }, [selectedPatient]);
 
   const loadActivities = () => {
-    const url = selectedPatient 
+    const url = selectedPatient
       ? `/api/actividades?paciente_id=${selectedPatient}`
       : '/api/actividades';
-    
-    fetch(url, {
+
+    apiFetch(url, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.ok ? res.json() : [])
@@ -41,7 +42,7 @@ const ManageActivities = () => {
   };
 
   const loadPatients = () => {
-    fetch('/api/pacientes', {
+    apiFetch('/api/pacientes', {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.ok ? res.json() : [])
@@ -61,7 +62,7 @@ const ManageActivities = () => {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`/api/actividades/${id}`, {
+        apiFetch(`/api/actividades/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         })
@@ -94,7 +95,7 @@ const ManageActivities = () => {
     e.preventDefault();
 
     try {
-      const res = await fetch(`/api/actividades/${editingActivity}`, {
+      const res = await apiFetch(`/api/actividades/${editingActivity}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -112,7 +113,7 @@ const ManageActivities = () => {
         confirmButtonText: 'Aceptar',
         confirmButtonColor: '#4A90E2',
       });
-      
+
       setEditingActivity(null);
       loadActivities();
     } catch (err) {
@@ -157,7 +158,6 @@ const ManageActivities = () => {
           <h1 className="text-white text-3xl font-bold">GESTIONAR ACTIVIDADES</h1>
         </div>
 
-        {/* Filtro por paciente */}
         <div className="bg-white rounded-lg shadow-xl p-6 mb-6">
           <div className="flex items-center gap-3">
             <Filter size={20} className="text-primary" />
@@ -177,7 +177,6 @@ const ManageActivities = () => {
           </div>
         </div>
 
-        {/* Modal de edición */}
         {editingActivity && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-lg shadow-xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -289,7 +288,6 @@ const ManageActivities = () => {
           </div>
         )}
 
-        {/* Lista de actividades */}
         <div className="bg-white rounded-lg shadow-xl p-6">
           <h2 className="text-xl font-bold text-gray-800 mb-4">
             Actividades Asignadas ({actividades.length})
@@ -314,22 +312,22 @@ const ManageActivities = () => {
                           {frequencies[actividad.frecuencia]}
                         </span>
                       </div>
-                      
+
                       <p className="text-gray-600 mb-2">{actividad.descripcion}</p>
-                      
+
                       {actividad.Paciente && (
                         <p className="text-sm text-gray-500">
                           <strong>Paciente:</strong> {actividad.Paciente.Usuario?.nombreCompleto || 'N/A'}
                         </p>
                       )}
-                      
+
                       {actividad.completada && (
                         <div className="mt-2 inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold">
                           ✓ Completada
                         </div>
                       )}
                     </div>
-                    
+
                     <div className="flex gap-2 ml-4">
                       <button
                         onClick={() => handleEdit(actividad)}
@@ -377,3 +375,4 @@ const ManageActivities = () => {
 };
 
 export default ManageActivities;
+

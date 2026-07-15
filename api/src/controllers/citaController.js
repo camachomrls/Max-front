@@ -23,7 +23,6 @@ exports.getAll = async (req, res) => {
       };
     }
 
-    // Si es paciente, solo ver sus propias citas
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });
@@ -33,13 +32,13 @@ exports.getAll = async (req, res) => {
     const citas = await Cita.findAll({
       where,
       include: [
-        { 
-          model: Paciente, 
-          include: [{ model: Usuario, attributes: { exclude: ['password'] } }] 
+        {
+          model: Paciente,
+          include: [{ model: Usuario, attributes: { exclude: ['password'] } }]
         },
-        { 
-          model: Profesional, 
-          include: [{ model: Usuario, attributes: { exclude: ['password'] } }] 
+        {
+          model: Profesional,
+          include: [{ model: Usuario, attributes: { exclude: ['password'] } }]
         }
       ],
       order: [['fecha', 'ASC'], ['hora', 'ASC']],
@@ -56,20 +55,19 @@ exports.getById = async (req, res) => {
   try {
     const cita = await Cita.findByPk(req.params.id, {
       include: [
-        { 
-          model: Paciente, 
-          include: [{ model: Usuario, attributes: { exclude: ['password'] } }] 
+        {
+          model: Paciente,
+          include: [{ model: Usuario, attributes: { exclude: ['password'] } }]
         },
-        { 
-          model: Profesional, 
-          include: [{ model: Usuario, attributes: { exclude: ['password'] } }] 
+        {
+          model: Profesional,
+          include: [{ model: Usuario, attributes: { exclude: ['password'] } }]
         }
       ],
     });
 
     if (!cita) return res.status(404).json({ error: 'Cita no encontrada' });
 
-    // Verificar acceso del paciente
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente || cita.paciente_id !== paciente.id) {
@@ -158,3 +156,4 @@ exports.remove = async (req, res) => {
     res.status(500).json({ error: 'Error al eliminar cita' });
   }
 };
+

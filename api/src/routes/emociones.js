@@ -10,3 +10,4 @@ router.put('/:id', authMiddleware, emocionCtrl.update);
 router.delete('/:id', authMiddleware, emocionCtrl.remove);
 
 module.exports = router;
+

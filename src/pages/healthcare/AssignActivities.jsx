@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -26,7 +27,7 @@ const AssignActivities = () => {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const res = await fetch('/api/pacientes', {
+        const res = await apiFetch('/api/pacientes', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!res.ok) throw new Error('Error al obtener pacientes');
@@ -68,7 +69,7 @@ const AssignActivities = () => {
       return;
     }
     try {
-      const res = await fetch('/api/actividades', {
+      const res = await apiFetch('/api/actividades', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -302,3 +303,4 @@ const AssignActivities = () => {
 };
 
 export default AssignActivities;
+

@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -18,7 +19,7 @@ const FamilyDashboard = () => {
     const fetchDashboard = async () => {
       try {
         setLoading(true);
-        const res = await fetch('/api/familiares/dashboard', {
+        const res = await apiFetch('/api/familiares/dashboard', {
           headers: { 'Authorization': `Bearer ${token}` },
         });
         const data = await res.json();
@@ -255,3 +256,4 @@ const FamilyDashboard = () => {
 };
 
 export default FamilyDashboard;
+

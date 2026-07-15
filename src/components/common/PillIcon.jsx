@@ -8,28 +8,25 @@ const PillIcon = ({ size = 64, className = "" }) => {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Sombra */}
+
       <defs>
         <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
           <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity="0.2" />
         </filter>
       </defs>
 
-      {/* Lado izquierdo rojo - semi-círculo */}
       <path
         d="M 50 20 Q 25 20 25 50 Q 25 80 50 80 L 50 20"
         fill="#FF6B6B"
         filter="url(#shadow)"
       />
 
-      {/* Lado derecho amarillo - semi-círculo */}
       <path
         d="M 50 20 Q 75 20 75 50 Q 75 80 50 80 L 50 20"
         fill="#FFD966"
         filter="url(#shadow)"
       />
 
-      {/* Borde rojo para el lado izquierdo */}
       <path
         d="M 50 20 Q 25 20 25 50 Q 25 80 50 80"
         stroke="#D64545"
@@ -37,7 +34,6 @@ const PillIcon = ({ size = 64, className = "" }) => {
         fill="none"
       />
 
-      {/* Borde amarillo para el lado derecho */}
       <path
         d="M 50 20 Q 75 20 75 50 Q 75 80 50 80"
         stroke="#E6B800"
@@ -45,10 +41,8 @@ const PillIcon = ({ size = 64, className = "" }) => {
         fill="none"
       />
 
-      {/* Línea divisoria con degradado */}
       <line x1="50" y1="20" x2="50" y2="80" stroke="#2C3E50" strokeWidth="2" />
 
-      {/* Brillo/highlight para dar efecto 3D */}
       <ellipse cx="32" cy="32" rx="6" ry="8" fill="white" opacity="0.4" />
       <ellipse cx="68" cy="32" rx="6" ry="8" fill="white" opacity="0.3" />
     </svg>
@@ -56,3 +50,4 @@ const PillIcon = ({ size = 64, className = "" }) => {
 };
 
 export default PillIcon;
+

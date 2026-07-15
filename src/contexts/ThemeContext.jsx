@@ -12,7 +12,7 @@ export const ThemeProvider = ({ children }) => {
       setIsDark(darkMode);
       applyTheme(darkMode);
     } else {
-      // Tema por defecto: oscuro
+
       applyTheme(true);
     }
   }, []);
@@ -46,3 +46,4 @@ export const useTheme = () => {
   }
   return context;
 };
+

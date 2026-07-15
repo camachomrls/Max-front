@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, Pencil, Trash, UserPlus, X, Users } from 'lucide-react';
@@ -10,12 +11,12 @@ const PatientList = () => {
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [showAssignFamily, setShowAssignFamily] = useState(false);
-  const [createData, setCreateData] = useState({ 
+  const [createData, setCreateData] = useState({
     tipo_usuario: 'paciente',
-    name: '', 
-    email: '', 
-    password: '', 
-    birthdate: '', 
+    name: '',
+    email: '',
+    password: '',
+    birthdate: '',
     phone: '',
     direccion: '',
     nombreTutor: '',
@@ -36,7 +37,7 @@ const PatientList = () => {
   React.useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const res = await fetch('/api/pacientes', {
+        const res = await apiFetch('/api/pacientes', {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -66,7 +67,7 @@ const PatientList = () => {
   React.useEffect(() => {
     const fetchFamilies = async () => {
       try {
-        const res = await fetch('/api/familiares/usuarios', {
+        const res = await apiFetch('/api/familiares/usuarios', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -115,7 +116,7 @@ const PatientList = () => {
   const handleCreateSave = async (e) => {
     e.preventDefault();
     try {
-      const usuarioRes = await fetch('/api/usuarios', {
+      const usuarioRes = await apiFetch('/api/usuarios', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -137,13 +138,13 @@ const PatientList = () => {
       if (!usuarioRes.ok) throw new Error(usuarioData.error || 'Error al crear usuario');
       const usuario = usuarioData;
       if (createData.tipo_usuario === 'paciente') {
-        const pacienteRes = await fetch('/api/pacientes', {
+        const pacienteRes = await apiFetch('/api/pacientes', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
           },
-          body: JSON.stringify({ 
+          body: JSON.stringify({
             usuario_id: usuario.id,
             direccion: createData.direccion,
             nombre_tutor: createData.nombreTutor,
@@ -161,7 +162,7 @@ const PatientList = () => {
         if (!createData.patientIdForFamily) {
           throw new Error('Debes seleccionar un paciente para el familiar');
         }
-        const assignResponse = await fetch('/api/familiares/asignar', {
+        const assignResponse = await apiFetch('/api/familiares/asignar', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -178,7 +179,7 @@ const PatientList = () => {
         }
       }
 
-      const res = await fetch('/api/pacientes', {
+      const res = await apiFetch('/api/pacientes', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -201,12 +202,12 @@ const PatientList = () => {
         pesoActual: p.peso_actual || '',
         altura: p.altura || '',      })));
       setShowCreate(false);
-      setCreateData({ 
+      setCreateData({
         tipo_usuario: 'paciente',
-        name: '', 
-        email: '', 
-        password: '', 
-        birthdate: '', 
+        name: '',
+        email: '',
+        password: '',
+        birthdate: '',
         phone: '',
         direccion: '',
         nombreTutor: '',
@@ -231,7 +232,7 @@ const PatientList = () => {
   const handleEditSave = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/api/usuarios/${editData.usuarioId}`, {
+      const res = await apiFetch(`/api/usuarios/${editData.usuarioId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -248,9 +249,8 @@ const PatientList = () => {
         })
       });
       if (!res.ok) throw new Error('Error al actualizar usuario');
-      
-      // Actualizar datos del paciente (dirección, contactos, peso, altura)
-      const resPaciente = await fetch(`/api/pacientes/${editData.id}`, {
+
+      const resPaciente = await apiFetch(`/api/pacientes/${editData.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -267,7 +267,7 @@ const PatientList = () => {
         })
       });
       if (!resPaciente.ok) throw new Error('Error al actualizar datos del paciente');
-      const updated = await fetch('/api/pacientes', { headers: { 'Authorization': `Bearer ${token}` } });
+      const updated = await apiFetch('/api/pacientes', { headers: { 'Authorization': `Bearer ${token}` } });
       const data = await updated.json();
       setPatients(data.map(p => ({
         id: p.id,
@@ -309,11 +309,11 @@ const PatientList = () => {
     });
     if (result.isConfirmed) {
       try {
-        await fetch(`/api/pacientes/${id}`, {
+        await apiFetch(`/api/pacientes/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         });
-        const updated = await fetch('/api/pacientes', { headers: { 'Authorization': `Bearer ${token}` } });
+        const updated = await apiFetch('/api/pacientes', { headers: { 'Authorization': `Bearer ${token}` } });
         const data = await updated.json();
         setPatients(data.map(p => ({
           id: p.id,
@@ -350,7 +350,7 @@ const PatientList = () => {
           throw new Error('Selecciona un familiar o llena los datos para crear uno nuevo');
         }
 
-        const createFamilyResponse = await fetch('/api/usuarios', {
+        const createFamilyResponse = await apiFetch('/api/usuarios', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -375,7 +375,7 @@ const PatientList = () => {
         familiarUserId = familyCreated.id;
       }
 
-      const response = await fetch('/api/familiares/asignar', {
+      const response = await apiFetch('/api/familiares/asignar', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -455,7 +455,7 @@ const PatientList = () => {
                       </div>
                     </td>
                     <td className="px-4 py-4 text-gray-700">{patient.status === 'inactivo' ? 'Inactivo' : 'Activo'}</td>
-                    
+
                     <td className="px-4 py-4 text-gray-700">{patient.activitiesCompleted} / {patient.activitiesTotal}</td>
                     <td className="px-4 py-4 text-gray-700">
                       {patient.lastSession
@@ -592,7 +592,7 @@ const PatientList = () => {
                     </div>
                   </div>
                 )}
-                
+
                 <button type="submit" className="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors font-semibold text-lg shadow sticky bottom-0">
                   {createData.tipo_usuario === 'familiar' ? 'Crear Familiar' : 'Crear Paciente'}
                 </button>
@@ -632,36 +632,35 @@ const PatientList = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Fecha de nacimiento</label>
                   <input name="birthdate" type="date" value={editData.birthdate || ''} onChange={handleEditChange} className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-primary" required />
                 </div>
-                
-                {/* Nuevos campos */}
+
                 <div className="border-t-2 border-gray-200 pt-4 mt-4">
                   <h3 className="text-lg font-bold text-gray-800 mb-3">📍 Información Adicional</h3>
-                  
+
                   <div className="mb-3">
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Dirección de vivienda</label>
                     <input name="direccion" type="text" value={editData.direccion || ''} onChange={handleEditChange} placeholder="Calle, número, colonia, ciudad" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
                   </div>
-                  
+
                   <div className="mb-3">
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Nombre del tutor/pareja</label>
                     <input name="nombreTutor" type="text" value={editData.nombreTutor || ''} onChange={handleEditChange} placeholder="Nombre completo" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
                   </div>
-                  
+
                   <div className="mb-3">
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Teléfono del tutor/pareja</label>
                     <input name="celularTutor" type="text" value={editData.celularTutor || ''} onChange={handleEditChange} placeholder="+52 123 456 7890" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
                   </div>
-                  
+
                   <div className="mb-3">
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Nombre contacto de emergencia</label>
                     <input name="nombreContactoEmergencia" type="text" value={editData.nombreContactoEmergencia || ''} onChange={handleEditChange} placeholder="Persona adicional a contactar" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
                   </div>
-                  
+
                   <div className="mb-3">
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Teléfono de emergencia</label>
                     <input name="contactoEmergencia" type="text" value={editData.contactoEmergencia || ''} onChange={handleEditChange} placeholder="+52 123 456 7890" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-primary" />
                   </div>
-                  
+
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1">Peso actual (kg)</label>
@@ -673,7 +672,7 @@ const PatientList = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 <button type="submit" className="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors font-semibold text-lg shadow sticky bottom-0">
                   Guardar Cambios
                 </button>
@@ -760,3 +759,4 @@ const PatientList = () => {
 };
 
 export default PatientList;
+

@@ -2,27 +2,25 @@ const Usuario = require('../models/Usuario');
 const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 
-// Configuración de nodemailer con Gmail
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: process.env.GMAIL_USER, // Debes poner esto en tu .env
-    pass: process.env.GMAIL_PASS  // Contraseña de aplicación
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_PASS
   }
 });
 
-// Solicitud de recuperación: genera código y lo envía por email
 exports.resetPasswordRequest = async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ error: 'Email requerido' });
   try {
     const user = await Usuario.findOne({ where: { email } });
     if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
-    // Generar código de 6 dígitos
+
     const code = Math.floor(100000 + Math.random() * 900000).toString();
-    const expiry = new Date(Date.now() + 1000 * 60 * 10); // 10 minutos
+    const expiry = new Date(Date.now() + 1000 * 60 * 10);
     await user.update({ reset_code: code, reset_code_expiry: expiry });
-    // Enviar email
+
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
       to: user.email,
@@ -36,7 +34,6 @@ exports.resetPasswordRequest = async (req, res) => {
   }
 };
 
-// Validar código
 exports.validateResetCode = async (req, res) => {
   const { email, code } = req.body;
   if (!email || !code) return res.status(400).json({ error: 'Email y código requeridos' });
@@ -52,7 +49,6 @@ exports.validateResetCode = async (req, res) => {
   }
 };
 
-// Restablecer contraseña usando código
 exports.resetPassword = async (req, res) => {
   const { email, code, password } = req.body;
   if (!email || !code || !password) return res.status(400).json({ error: 'Datos requeridos' });
@@ -69,3 +65,4 @@ exports.resetPassword = async (req, res) => {
     return res.status(500).json({ error: 'Error al restablecer contraseña' });
   }
 };
+

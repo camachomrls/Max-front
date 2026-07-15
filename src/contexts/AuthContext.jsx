@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import apiFetch from '../utils/api';
 
 const API_URL = '/api/auth/login';
 
@@ -25,7 +26,7 @@ export const AuthProvider = ({ children }) => {
       if (!user || String(userType).toLowerCase() !== 'paciente') return;
       const token = localStorage.getItem('biopsyche_token');
       try {
-        const res = await fetch(`/api/pacientes/usuario/${user.id}`, {
+        const res = await apiFetch(`/api/pacientes/usuario/${user.id}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -43,7 +44,7 @@ export const AuthProvider = ({ children }) => {
       if (!user || String(userType).toLowerCase() !== 'familiar') return;
       const token = localStorage.getItem('biopsyche_token');
       try {
-        const res = await fetch('/api/familiares/mi-paciente', {
+        const res = await apiFetch('/api/familiares/mi-paciente', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -64,7 +65,7 @@ export const AuthProvider = ({ children }) => {
       if (!user || String(userType).toLowerCase() !== 'healthcare') return;
       const token = localStorage.getItem('biopsyche_token');
       try {
-        const res = await fetch(`/api/profesionales/usuario/${user.id}`, {
+        const res = await apiFetch(`/api/profesionales/usuario/${user.id}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -80,10 +81,9 @@ export const AuthProvider = ({ children }) => {
     loadProfesionalIfExists();
   }, [user, userType]);
 
-
   const login = async (credentials, _type) => {
     try {
-      const res = await fetch(API_URL, {
+      const res = await apiFetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -98,7 +98,7 @@ export const AuthProvider = ({ children }) => {
         return { success: false, error: 'Respuesta inválida del servidor (no es JSON)' };
       }
       if (!res.ok) {
-        const res2 = await fetch(API_URL, {
+        const res2 = await apiFetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -135,7 +135,7 @@ export const AuthProvider = ({ children }) => {
           const token = data.token;
           const user = data.user;
           if (user && user.id && token) {
-            const res = await fetch(`/api/pacientes/usuario/${user.id}`, {
+            const res = await apiFetch(`/api/pacientes/usuario/${user.id}`, {
               headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.ok) {
@@ -161,6 +161,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('biopsyche_token');
     localStorage.removeItem('biopsyche_paciente_id');
     localStorage.removeItem('biopsyche_familiar_paciente_id');
+    window.location.href = '/';
   };
 
   const register = (userData, type) => {
@@ -172,7 +173,7 @@ export const AuthProvider = ({ children }) => {
       const token = localStorage.getItem('biopsyche_token');
       const user = userData;
       if (user && user.id && token) {
-        fetch('/api/pacientes', {
+        apiFetch('/api/pacientes', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -206,3 +207,4 @@ export const useAuth = () => {
   }
   return context;
 };
+

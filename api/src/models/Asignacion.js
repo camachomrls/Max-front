@@ -19,3 +19,4 @@ Paciente.hasMany(Asignacion, { foreignKey: 'paciente_id' });
 Profesional.hasMany(Asignacion, { foreignKey: 'profesional_id' });
 
 module.exports = Asignacion;
+

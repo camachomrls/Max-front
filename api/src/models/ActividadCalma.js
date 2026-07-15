@@ -16,3 +16,4 @@ const ActividadCalma = sequelize.define('ActividadCalma', {
 });
 
 module.exports = ActividadCalma;
+

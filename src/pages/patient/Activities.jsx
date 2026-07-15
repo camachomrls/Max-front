@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -16,13 +17,13 @@ const Activities = () => {
     const fetchPacienteIdAndActivities = async () => {
       if (!user) return;
       try {
-        const resPaciente = await fetch(`/api/pacientes/usuario/${user.id}`, {
+        const resPaciente = await apiFetch(`/api/pacientes/usuario/${user.id}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!resPaciente.ok) throw new Error('Error al obtener paciente');
         const paciente = await resPaciente.json();
         setPacienteId(paciente.id);
-        const res = await fetch(`/api/actividades?paciente_id=${paciente.id}`, {
+        const res = await apiFetch(`/api/actividades?paciente_id=${paciente.id}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!res.ok) throw new Error('Error al obtener actividades');
@@ -51,7 +52,7 @@ const Activities = () => {
   const [rating, setRating] = useState(0);
 
   const handleSubmit = (activityId) => {
-    fetch(`/api/actividades/${activityId}`, {
+    apiFetch(`/api/actividades/${activityId}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -86,7 +87,7 @@ const Activities = () => {
           setFeelingComment('');
           setRating(0);
           if (pacienteId) {
-            fetch(`/api/actividades?paciente_id=${pacienteId}`, {
+            apiFetch(`/api/actividades?paciente_id=${pacienteId}`, {
               headers: { 'Authorization': `Bearer ${token}` }
             })
               .then(res => res.json())
@@ -296,3 +297,4 @@ const Activities = () => {
 };
 
 export default Activities;
+

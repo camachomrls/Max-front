@@ -14,7 +14,6 @@ exports.getAll = async (req, res) => {
       where.paciente_id = Number(req.query.paciente_id);
     }
 
-    // Si es paciente, solo ver sus propios registros
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });
@@ -42,7 +41,6 @@ exports.getById = async (req, res) => {
 
     if (!registro) return res.status(404).json({ error: 'Registro no encontrado' });
 
-    // Verificar acceso del paciente
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente || registro.paciente_id !== paciente.id) {
@@ -59,7 +57,7 @@ exports.getById = async (req, res) => {
 
 exports.create = async (req, res) => {
   try {
-    // Si es paciente, usar su propio paciente_id
+
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });
@@ -79,7 +77,6 @@ exports.update = async (req, res) => {
     const registro = await VigilanciaPeso.findByPk(req.params.id);
     if (!registro) return res.status(404).json({ error: 'Registro no encontrado' });
 
-    // Verificar acceso del paciente
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente || registro.paciente_id !== paciente.id) {
@@ -100,7 +97,6 @@ exports.remove = async (req, res) => {
     const registro = await VigilanciaPeso.findByPk(req.params.id);
     if (!registro) return res.status(404).json({ error: 'Registro no encontrado' });
 
-    // Verificar acceso del paciente
     if (isPacienteRole(req.user?.tipo_usuario)) {
       const paciente = await Paciente.findOne({ where: { usuario_id: req.user.id } });
       if (!paciente || registro.paciente_id !== paciente.id) {
@@ -115,3 +111,4 @@ exports.remove = async (req, res) => {
     res.status(500).json({ error: 'Error al eliminar registro' });
   }
 };
+

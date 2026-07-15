@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Edit2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -14,8 +15,8 @@ const Profile = () => {
     const token = localStorage.getItem('biopsyche_token');
     const usuarioId = user?.id || localStorage.getItem('biopsyche_user_id');
     if (!usuarioId || !token) return;
-    
-    fetch(`/api/pacientes/usuario/${usuarioId}`, {
+
+    apiFetch(`/api/pacientes/usuario/${usuarioId}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(async res => {
@@ -140,3 +141,4 @@ const Profile = () => {
 };
 
 export default Profile;
+

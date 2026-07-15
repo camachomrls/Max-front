@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -13,14 +14,14 @@ const Ratings = () => {
   React.useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const res = await fetch('/api/pacientes', {
+        const res = await apiFetch('/api/pacientes', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!res.ok) throw new Error('Error al obtener pacientes');
         const data = await res.json();
         const pacientesConActividades = await Promise.all(
           data.map(async (p) => {
-            const actividadesRes = await fetch(`/api/actividades?paciente_id=${p.id}`, {
+            const actividadesRes = await apiFetch(`/api/actividades?paciente_id=${p.id}`, {
               headers: { 'Authorization': `Bearer ${token}` }
             });
             let actividades = [];
@@ -231,3 +232,4 @@ const Ratings = () => {
 };
 
 export default Ratings;
+

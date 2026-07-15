@@ -17,3 +17,4 @@ Profesional.belongsTo(Usuario, { foreignKey: 'usuario_id' });
 Usuario.hasOne(Profesional, { foreignKey: 'usuario_id' });
 
 module.exports = Profesional;
+

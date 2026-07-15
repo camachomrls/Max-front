@@ -22,3 +22,4 @@ DashboardMensual.belongsTo(Paciente, { foreignKey: 'paciente_id' });
 Paciente.hasMany(DashboardMensual, { foreignKey: 'paciente_id' });
 
 module.exports = DashboardMensual;
+

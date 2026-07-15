@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
@@ -22,7 +23,7 @@ const Dashboards = () => {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const res = await fetch('/api/pacientes', {
+        const res = await apiFetch('/api/pacientes', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!res.ok) throw new Error('Error al obtener pacientes');
@@ -39,7 +40,7 @@ const Dashboards = () => {
     const [year, month] = selectedMonth.split('-');
     const fetchData = async () => {
       try {
-        const actRes = await fetch(`/api/actividades?paciente_id=${selectedPatient}`, {
+        const actRes = await apiFetch(`/api/actividades?paciente_id=${selectedPatient}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const actData = actRes.ok ? await actRes.json() : [];
@@ -50,7 +51,7 @@ const Dashboards = () => {
         });
         setActivities(filteredActs);
 
-        const emoRes = await fetch(`/api/emociones`, {
+        const emoRes = await apiFetch(`/api/emociones`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const emoData = emoRes.ok ? await emoRes.json() : [];
@@ -61,7 +62,7 @@ const Dashboards = () => {
         });
         setEmotions(filteredEmos);
 
-        const emgRes = await fetch(`/api/emergencias`, {
+        const emgRes = await apiFetch(`/api/emergencias`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const emgData = emgRes.ok ? await emgRes.json() : [];
@@ -72,7 +73,7 @@ const Dashboards = () => {
         });
         setEmergencies(filteredEmgs);
 
-        const medRes = await fetch(`/api/medicacion-tomada`, {
+        const medRes = await apiFetch(`/api/medicacion-tomada`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const medData = medRes.ok ? await medRes.json() : [];
@@ -263,7 +264,6 @@ const Dashboards = () => {
                         </span>
                       </div>
                     </div>
-          
 
           <div className="bg-white rounded-lg shadow-xl p-6">
             <h3 className="text-xl font-semibold text-gray-800 mb-4">
@@ -353,7 +353,7 @@ const Dashboards = () => {
             <div className="bg-green-50 p-4 rounded-lg text-center">
               <div className="text-sm text-gray-600 mb-1">Actividades</div>
               <div className="text-2xl font-bold text-green-600">
-                {((activitiesData.reduce((acc, d) => acc + d.completadas, 0) / 
+                {((activitiesData.reduce((acc, d) => acc + d.completadas, 0) /
                    activitiesData.reduce((acc, d) => acc + d.asignadas, 0)) * 100).toFixed(0)}%
               </div>
             </div>
@@ -369,3 +369,4 @@ const Dashboards = () => {
 };
 
 export default Dashboards;
+

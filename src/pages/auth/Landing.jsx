@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PasswordRecovery from './PasswordRecovery';
 import { useState, useEffect } from 'react';
@@ -48,15 +49,15 @@ const Landing = () => {
 
   return (
     <div className={`min-h-screen flex items-center justify-center p-4 transition-colors duration-300 ${
-      isDark 
-        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800' 
+      isDark
+        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800'
         : 'bg-gradient-to-br from-blue-50 via-white to-blue-50'
     }`}>
       <button
         onClick={toggleTheme}
         className={`absolute top-4 right-4 p-2 rounded-lg transition-all duration-300 ${
-          isDark 
-            ? 'bg-gray-700 hover:bg-gray-600 text-yellow-400' 
+          isDark
+            ? 'bg-gray-700 hover:bg-gray-600 text-yellow-400'
             : 'bg-gray-200 hover:bg-gray-300 text-gray-600'
         }`}
         title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
@@ -77,8 +78,8 @@ const Landing = () => {
         </div>
         {!showReset ? (
           <form onSubmit={handleLogin} className={`rounded-lg shadow-xl p-8 space-y-4 transition-colors duration-300 ${
-            isDark 
-              ? 'bg-white' 
+            isDark
+              ? 'bg-white'
               : 'bg-white border-2 border-gray-200'
           }`}>
             <h2 className={`text-2xl font-semibold text-center mb-6 ${isDark ? 'text-gray-800' : 'text-gray-700'}`}>
@@ -130,7 +131,6 @@ const Landing = () => {
   );
 };
 
-
 function PasswordResetRequest({ onBack }) {
   const [resetEmail, setResetEmail] = useState("");
   const [resetMessage, setResetMessage] = useState("");
@@ -144,7 +144,7 @@ function PasswordResetRequest({ onBack }) {
     setResetMessage("");
     setResetToken("");
     try {
-      const res = await fetch("/api/auth/reset-password-request", {
+      const res = await apiFetch("/api/auth/reset-password-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: resetEmail })
@@ -194,7 +194,6 @@ function PasswordResetRequest({ onBack }) {
   );
 }
 
-// Componente para ingresar nueva contraseña
 function PasswordResetForm({ token, onBack }) {
   const [newPassword, setNewPassword] = useState("");
   const [resetMessage, setResetMessage] = useState("");
@@ -206,7 +205,7 @@ function PasswordResetForm({ token, onBack }) {
     setResetError("");
     setResetMessage("");
     try {
-      const res = await fetch("/api/auth/reset-password", {
+      const res = await apiFetch("/api/auth/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, password: newPassword })
@@ -254,3 +253,4 @@ function PasswordResetForm({ token, onBack }) {
 }
 
 export default Landing;
+

@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -210,12 +211,12 @@ const Medication = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const medsRes = await fetch(`/api/medicamentos?paciente_id=${pacienteId}`, {
+        const medsRes = await apiFetch(`/api/medicamentos?paciente_id=${pacienteId}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         let medsData = medsRes.ok ? await medsRes.json() : [];
 
-        const takenRes = await fetch(`/api/medicacion-tomada?paciente_id=${pacienteId}`, {
+        const takenRes = await apiFetch(`/api/medicacion-tomada?paciente_id=${pacienteId}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const takenData = takenRes.ok ? await takenRes.json() : [];
@@ -256,7 +257,6 @@ const Medication = () => {
     if (pacienteId && token) fetchData();
   }, [pacienteId, token]);
 
-  // Detectar y reiniciar automáticamente después de 7 días
   useEffect(() => {
     if (!medications.length) return;
 
@@ -264,7 +264,6 @@ const Medication = () => {
       const now = new Date();
       const daysSinceStart = Math.floor((now - weekStartDate) / (1000 * 60 * 60 * 24));
 
-      // Si pasaron 7 días, guardar automáticamente y reiniciar
       if (daysSinceStart >= 7) {
         await autoSaveAndResetWeekly();
       }
@@ -296,7 +295,7 @@ const Medication = () => {
         afternoon: newMed.afternoon,
         night: newMed.night
       };
-      fetch('/api/medicamentos', {
+      apiFetch('/api/medicamentos', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -333,7 +332,7 @@ const Medication = () => {
   };
 
   const handleRemoveMedication = (id) => {
-    fetch(`/api/medicamentos/${id}`, {
+    apiFetch(`/api/medicamentos/${id}`, {
       method: 'DELETE',
       headers: { 'Authorization': `Bearer ${token}` }
     })
@@ -362,7 +361,7 @@ const Medication = () => {
       hora: time,
       tomado: true
     };
-    fetch('/api/medicacion-tomada', {
+    apiFetch('/api/medicacion-tomada', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -397,7 +396,7 @@ const Medication = () => {
     try {
       let totalTomas = 0;
       let tomasTomadas = 0;
-      
+
       medications.forEach(med => {
         dayKeys.forEach(day => {
           times.forEach(time => {
@@ -413,7 +412,7 @@ const Medication = () => {
 
       const porcentajeComplimiento = totalTomas > 0 ? Math.round((tomasTomadas / totalTomas) * 100) : 0;
       const allTaken = [];
-      
+
       medications.forEach(med => {
         dayKeys.forEach(day => {
           times.forEach(time => {
@@ -434,7 +433,7 @@ const Medication = () => {
       if (allTaken.length > 0) {
         await Promise.all(
           allTaken.map(taken =>
-            fetch('/api/medicacion-tomada', {
+            apiFetch('/api/medicacion-tomada', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -451,7 +450,7 @@ const Medication = () => {
       const newStartDate = new Date();
       setWeekStartDate(newStartDate);
       localStorage.setItem(`medication_week_start_${pacienteId}`, newStartDate.toISOString());
-      
+
       setError(`✓ Semana guardada automáticamente con ${porcentajeComplimiento}% de cumplimiento. ¡Nuevo ciclo iniciado!`);
       Swal.fire({
         title: '✓ Ciclo Completado',
@@ -469,10 +468,10 @@ const Medication = () => {
 
   const handleSaveAndResetWeekly = async () => {
     try {
-      // Calcular el porcentaje de cumplimiento
+
       let totalTomas = 0;
       let tomasTomadas = 0;
-      
+
       medications.forEach(med => {
         dayKeys.forEach(day => {
           times.forEach(time => {
@@ -488,7 +487,6 @@ const Medication = () => {
 
       const porcentajeComplimiento = totalTomas > 0 ? Math.round((tomasTomadas / totalTomas) * 100) : 0;
 
-      // Mostrar confirmación con estadísticas
       const result = await Swal.fire({
         title: '¿Guardar Semana?',
         html: `<div style="text-align: left;">
@@ -507,7 +505,6 @@ const Medication = () => {
 
       if (!result.isConfirmed) return;
 
-      // Guardar todas las tomas de la semana
       const allTaken = [];
       medications.forEach(med => {
         dayKeys.forEach(day => {
@@ -526,11 +523,10 @@ const Medication = () => {
         });
       });
 
-      // Guardar en la base de datos
       if (allTaken.length > 0) {
         await Promise.all(
           allTaken.map(taken =>
-            fetch('/api/medicacion-tomada', {
+            apiFetch('/api/medicacion-tomada', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -542,21 +538,18 @@ const Medication = () => {
         );
       }
 
-      // Reiniciar el ciclo - limpiar tomas de la semana
-
       const resetMedications = medications.map(med => ({
         ...med,
         taken: {}
       }));
       setMedications(resetMedications);
 
-      // Actualizar la fecha de inicio de la semana
       const newStartDate = new Date();
       setWeekStartDate(newStartDate);
       localStorage.setItem(`medication_week_start_${pacienteId}`, newStartDate.toISOString());
-      
+
       setError(`¡Excelente! Semana guardada con ${porcentajeComplimiento}% de cumplimiento. Ciclo reiniciado.`);
-      // Mostrar confirmación final
+
       await Swal.fire({
         title: '¡Éxito!',
         html: `<div style="text-align: center;">
@@ -621,8 +614,8 @@ const Medication = () => {
                           type="checkbox"
                           checked={med.schedules && med.schedules[time.key]}
                           onChange={(e) => {
-                            setMedications(medications.map(m => 
-                              m.id === med.id 
+                            setMedications(medications.map(m =>
+                              m.id === med.id
                                 ? { ...m, schedules: { ...m.schedules, [time.key]: e.target.checked } }
                                 : m
                             ));
@@ -712,7 +705,7 @@ const Medication = () => {
                   const daysSinceStart = Math.floor((now - weekStartDate) / (1000 * 60 * 60 * 24));
                   const daysRemaining = Math.max(0, 7 - daysSinceStart);
                   const percentage = Math.round(((daysSinceStart % 7) / 7) * 100);
-                
+
                   return (
                     <div>
                       <div className="flex justify-between items-center mb-2">
@@ -720,14 +713,14 @@ const Medication = () => {
                         <span className="text-sm text-gray-600">{daysRemaining} días restantes</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div 
-                          className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                        <div
+                          className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                           style={{ width: `${percentage}%` }}
                         ></div>
                       </div>
                       <p className="text-xs text-gray-600 mt-2">
-                        {daysRemaining === 0 
-                          ? '✓ ¡Semana completada! Se reiniciará automáticamente pronto.' 
+                        {daysRemaining === 0
+                          ? '✓ ¡Semana completada! Se reiniciará automáticamente pronto.'
                           : `Faltan ${daysRemaining} día${daysRemaining !== 1 ? 's' : ''} para el reinicio automático.`}
                       </p>
                     </div>
@@ -811,3 +804,4 @@ const Medication = () => {
 };
 
 export default Medication;
+

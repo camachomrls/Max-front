@@ -19,3 +19,4 @@ Usuario.hasOne(AsignacionFamiliar, { foreignKey: 'familiar_usuario_id', as: 'Asi
 Paciente.hasOne(AsignacionFamiliar, { foreignKey: 'paciente_id' });
 
 module.exports = AsignacionFamiliar;
+

@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Smile, Frown, Meh, HeartCrack, Angry, Zap, AlertCircle } from 'lucide-react';
@@ -16,7 +17,7 @@ const Emotions = () => {
   const token = localStorage.getItem('biopsyche_token');
   React.useEffect(() => {
     if (!user?.id) return;
-    fetch(`/api/pacientes/usuario/${user.id}`, {
+    apiFetch(`/api/pacientes/usuario/${user.id}`, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.ok ? res.json() : null)
@@ -64,7 +65,7 @@ const Emotions = () => {
     ];
     Promise.all(
       emocionesPayload.map(e =>
-        fetch('/api/emociones', {
+        apiFetch('/api/emociones', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -192,3 +193,4 @@ const Emotions = () => {
 };
 
 export default Emotions;
+

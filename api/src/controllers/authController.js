@@ -29,3 +29,4 @@ exports.register = async (req, res) => {
     res.status(500).json({ error: 'Error en registro' });
   }
 };
+

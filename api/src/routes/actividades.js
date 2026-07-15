@@ -13,3 +13,4 @@ router.delete('/:id', authMiddleware, requireRole('admin', 'healthcare'), activi
 router.patch('/:id', authMiddleware, actividadCtrl.complete);
 
 module.exports = router;
+

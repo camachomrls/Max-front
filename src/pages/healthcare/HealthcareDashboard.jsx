@@ -10,52 +10,52 @@ const HealthcareDashboard = () => {
   const { isDark, toggleTheme } = useTheme();
 
   const menuItems = [
-    { 
-      id: 'assign-activities', 
-      title: 'ASIGNAR ACTIVIDADES', 
-      icon: ClipboardList, 
+    {
+      id: 'assign-activities',
+      title: 'ASIGNAR ACTIVIDADES',
+      icon: ClipboardList,
       color: 'bg-accent-yellow',
       path: '/healthcare/assign-activities'
     },
-    { 
-      id: 'manage-activities', 
-      title: 'GESTIONAR\nACTIVIDADES', 
-      icon: Edit, 
+    {
+      id: 'manage-activities',
+      title: 'GESTIONAR\nACTIVIDADES',
+      icon: Edit,
       color: 'bg-accent-purple',
       path: '/healthcare/manage-activities'
     },
-    { 
-      id: 'patient-list', 
-      title: 'LISTA DE PACIENTES', 
-      icon: Users, 
+    {
+      id: 'patient-list',
+      title: 'LISTA DE PACIENTES',
+      icon: Users,
       color: 'bg-accent-orange',
       path: '/healthcare/patients'
     },
-    { 
-      id: 'appointments', 
-      title: 'CALENDARIO\nDE CITAS', 
-      icon: Calendar, 
+    {
+      id: 'appointments',
+      title: 'CALENDARIO\nDE CITAS',
+      icon: Calendar,
       color: 'bg-accent-pink',
       path: '/healthcare/appointments'
     },
-    { 
-      id: 'profile', 
-      title: 'PERFIL', 
-      icon: User, 
+    {
+      id: 'profile',
+      title: 'PERFIL',
+      icon: User,
       color: 'bg-accent-gray',
       path: '/healthcare/profile'
     },
-    { 
-      id: 'dashboards', 
-      title: 'DASHBOARDS\nMENSUALES', 
-      icon: BarChart3, 
+    {
+      id: 'dashboards',
+      title: 'DASHBOARDS\nMENSUALES',
+      icon: BarChart3,
       color: 'bg-accent-green',
       path: '/healthcare/dashboards'
     },
-    { 
-      id: 'ratings', 
-      title: 'CALIFICACIONES\nY COMENTARIOS', 
-      icon: MessageSquare, 
+    {
+      id: 'ratings',
+      title: 'CALIFICACIONES\nY COMENTARIOS',
+      icon: MessageSquare,
       color: 'bg-accent-cyan',
       path: '/healthcare/ratings'
     },
@@ -63,8 +63,8 @@ const HealthcareDashboard = () => {
 
   return (
     <div className={`min-h-screen p-4 transition-colors duration-300 ${
-      isDark 
-        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800' 
+      isDark
+        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800'
         : 'bg-gradient-to-br from-blue-50 via-white to-blue-50'
     }`}>
       <div className="max-w-4xl mx-auto">
@@ -83,8 +83,8 @@ const HealthcareDashboard = () => {
             <button
               onClick={toggleTheme}
               className={`p-2 rounded-lg transition-all duration-300 ${
-                isDark 
-                  ? 'bg-gray-600 hover:bg-gray-500 text-yellow-400' 
+                isDark
+                  ? 'bg-gray-600 hover:bg-gray-500 text-yellow-400'
                   : 'bg-gray-200 hover:bg-gray-300 text-gray-600'
               }`}
               title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
@@ -94,8 +94,8 @@ const HealthcareDashboard = () => {
             <button
               onClick={logout}
               className={`p-2 rounded-lg transition-colors duration-300 ${
-                isDark 
-                  ? 'text-white hover:text-red-400' 
+                isDark
+                  ? 'text-white hover:text-red-400'
                   : 'text-gray-700 hover:text-red-600'
               }`}
               title="Cerrar sesión"
@@ -141,3 +141,4 @@ const HealthcareDashboard = () => {
 };
 
 export default HealthcareDashboard;
+

@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Plus, TrendingUp, TrendingDown, Minus, Scale, Calendar } from 'lucide-react';
@@ -23,9 +24,9 @@ const WeightTracking = () => {
 
   useEffect(() => {
     if (!user?.id) return;
-    
+
     if (isPatient) {
-      fetch(`/api/pacientes/usuario/${user.id}`, {
+      apiFetch(`/api/pacientes/usuario/${user.id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => res.ok ? res.json() : null)
@@ -43,7 +44,7 @@ const WeightTracking = () => {
 
   const loadRegistros = (patientId = null) => {
     const url = patientId ? `/api/vigilancia-peso?paciente_id=${patientId}` : '/api/vigilancia-peso';
-    fetch(url, {
+    apiFetch(url, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.ok ? res.json() : [])
@@ -53,14 +54,14 @@ const WeightTracking = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.peso || !formData.fecha) {
       Swal.fire('Error', 'Por favor completa todos los campos obligatorios', 'error');
       return;
     }
 
     try {
-      const res = await fetch('/api/vigilancia-peso', {
+      const res = await apiFetch('/api/vigilancia-peso', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -81,7 +82,7 @@ const WeightTracking = () => {
         confirmButtonText: 'Aceptar',
         confirmButtonColor: '#4A90E2',
       });
-      
+
       setFormData({ peso: '', fecha: new Date().toISOString().split('T')[0], notas: '' });
       setShowForm(false);
       loadRegistros(pacienteId);
@@ -92,12 +93,12 @@ const WeightTracking = () => {
 
   const calcularTendencia = () => {
     if (registros.length < 2) return null;
-    
+
     const sorted = [...registros].sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
     const ultimo = parseFloat(sorted[sorted.length - 1].peso);
     const penultimo = parseFloat(sorted[sorted.length - 2].peso);
     const diferencia = ultimo - penultimo;
-    
+
     return {
       direccion: diferencia > 0 ? 'up' : diferencia < 0 ? 'down' : 'stable',
       diferencia: Math.abs(diferencia).toFixed(2),
@@ -142,9 +143,8 @@ const WeightTracking = () => {
           </div>
         </div>
 
-        {/* Tarjetas de resumen */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          {/* Peso actual */}
+
           <div className="bg-white rounded-lg shadow-xl p-6">
             <div className="flex items-center gap-3 mb-2">
               <Scale size={24} className="text-primary" />
@@ -158,7 +158,6 @@ const WeightTracking = () => {
             )}
           </div>
 
-          {/* IMC */}
           {imc && (
             <div className="bg-white rounded-lg shadow-xl p-6">
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Índice de Masa Corporal</h3>
@@ -171,7 +170,6 @@ const WeightTracking = () => {
             </div>
           )}
 
-          {/* Tendencia */}
           {tendencia && (
             <div className="bg-white rounded-lg shadow-xl p-6">
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Tendencia</h3>
@@ -207,7 +205,6 @@ const WeightTracking = () => {
           )}
         </div>
 
-        {/* Botón para agregar registro */}
         {isPatient && !showForm && (
           <div className="mb-6">
             <button
@@ -220,7 +217,6 @@ const WeightTracking = () => {
           </div>
         )}
 
-        {/* Formulario */}
         {showForm && (
           <div className="bg-white rounded-lg shadow-xl p-6 mb-6">
             <h2 className="text-xl font-bold text-gray-800 mb-4">Nuevo Registro de Peso</h2>
@@ -289,10 +285,9 @@ const WeightTracking = () => {
           </div>
         )}
 
-        {/* Historial de registros */}
         <div className="bg-white rounded-lg shadow-xl p-6">
           <h2 className="text-xl font-bold text-gray-800 mb-4">Historial de Peso</h2>
-          
+
           {registros.length === 0 ? (
             <p className="text-center text-gray-500 py-8">
               No hay registros de peso aún
@@ -302,7 +297,7 @@ const WeightTracking = () => {
               {registros.map((registro, idx) => {
                 const anterior = registros[idx + 1];
                 let cambio = null;
-                
+
                 if (anterior) {
                   const diff = parseFloat(registro.peso) - parseFloat(anterior.peso);
                   cambio = {
@@ -326,12 +321,12 @@ const WeightTracking = () => {
                             })}
                           </span>
                         </div>
-                        
+
                         <div className="flex items-center gap-4">
                           <div>
                             <span className="text-2xl font-bold text-primary">{registro.peso} kg</span>
                           </div>
-                          
+
                           {cambio && cambio.direccion !== 'stable' && (
                             <div className="flex items-center gap-1">
                               {cambio.direccion === 'up' ? (
@@ -347,7 +342,7 @@ const WeightTracking = () => {
                             </div>
                           )}
                         </div>
-                        
+
                         {registro.notas && (
                           <div className="mt-2">
                             <span className="text-gray-600 text-sm">{registro.notas}</span>
@@ -362,14 +357,13 @@ const WeightTracking = () => {
           )}
         </div>
 
-        {/* Información sobre efectos de medicamentos */}
         <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mt-6">
           <h3 className="text-lg font-semibold text-blue-900 mb-2">
             ℹ️ Información sobre Medicación Psiquiátrica y Peso
           </h3>
           <p className="text-blue-800 text-sm">
-            Los medicamentos psiquiátricos pueden afectar el peso corporal. Es importante monitorear 
-            los cambios y reportar cualquier variación significativa a tu profesional de salud. 
+            Los medicamentos psiquiátricos pueden afectar el peso corporal. Es importante monitorear
+            los cambios y reportar cualquier variación significativa a tu profesional de salud.
             Mantén un registro constante para ayudar en el ajuste de tu tratamiento.
           </p>
         </div>
@@ -379,3 +373,4 @@ const WeightTracking = () => {
 };
 
 export default WeightTracking;
+

@@ -17,3 +17,4 @@ module.exports = {
     await queryInterface.removeColumn("usuarios", "reset_code_expiry");
   },
 };
+

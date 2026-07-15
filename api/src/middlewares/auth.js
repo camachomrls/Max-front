@@ -33,3 +33,4 @@ function requireRole(...roles) {
 }
 
 module.exports = { authMiddleware, requireRole };
+

@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,11 +11,10 @@ export default function PasswordRecovery({ onDone }) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  // Paso 1: Solicitar código
   const handleRequestCode = async (e) => {
     e.preventDefault();
     setError(''); setMessage('');
-    const res = await fetch('/api/auth/reset-password-request', {
+    const res = await apiFetch('/api/auth/reset-password-request', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email })
@@ -28,7 +28,6 @@ export default function PasswordRecovery({ onDone }) {
     }
   };
 
-  // Paso 2: Validar código
   const handleValidateCode = async (e) => {
     e.preventDefault();
     setError(''); setMessage('');
@@ -36,7 +35,7 @@ export default function PasswordRecovery({ onDone }) {
       setError('Debes ingresar el código recibido por correo.');
       return;
     }
-    const res = await fetch('/api/auth/validate-reset-code', {
+    const res = await apiFetch('/api/auth/validate-reset-code', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, code })
@@ -50,11 +49,10 @@ export default function PasswordRecovery({ onDone }) {
     }
   };
 
-  // Paso 3: Restablecer contraseña
   const handleResetPassword = async (e) => {
     e.preventDefault();
     setError(''); setMessage('');
-    const res = await fetch('/api/auth/reset-password', {
+    const res = await apiFetch('/api/auth/reset-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, code, password })
@@ -101,3 +99,4 @@ export default function PasswordRecovery({ onDone }) {
     </div>
   );
 }
+

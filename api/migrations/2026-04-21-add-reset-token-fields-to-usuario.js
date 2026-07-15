@@ -17,3 +17,4 @@ module.exports = {
     await queryInterface.removeColumn("usuarios", "reset_token_expiry");
   },
 };
+

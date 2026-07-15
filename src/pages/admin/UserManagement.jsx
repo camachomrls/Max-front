@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import React, { useState, useEffect } from "react";
 import Logo from '../../components/common/Logo';
 import { Pencil, Trash, X, UserPlus } from 'lucide-react';
@@ -12,12 +13,12 @@ export default function UserManagement() {
   const [editData, setEditData] = useState({});
   const [showCreate, setShowCreate] = useState(false);
   const [patientOptions, setPatientOptions] = useState([]);
-  const [createData, setCreateData] = useState({ 
-    username: '', 
-    nombreCompleto: '', 
-    email: '', 
-    password: '', 
-    tipo_usuario: 'paciente', 
+  const [createData, setCreateData] = useState({
+    username: '',
+    nombreCompleto: '',
+    email: '',
+    password: '',
+    tipo_usuario: 'paciente',
     estado: 'activo',
     edad: '',
     telefono: '',
@@ -33,7 +34,7 @@ export default function UserManagement() {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const response = await fetch('/api/pacientes', {
+        const response = await apiFetch('/api/pacientes', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (response.ok) {
@@ -54,7 +55,7 @@ export default function UserManagement() {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/usuarios', {
+      const response = await apiFetch('/api/usuarios', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (response.ok) {
@@ -89,7 +90,7 @@ export default function UserManagement() {
     });
     if (result.isConfirmed) {
       try {
-        const response = await fetch(`/api/usuarios/${id}`, {
+        const response = await apiFetch(`/api/usuarios/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -129,7 +130,7 @@ export default function UserManagement() {
     });
     if (result.isConfirmed) {
       try {
-        const response = await fetch(`/api/usuarios/${editData.id}`, {
+        const response = await apiFetch(`/api/usuarios/${editData.id}`, {
           method: 'PUT',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -173,7 +174,7 @@ export default function UserManagement() {
       return;
     }
     try {
-      const response = await fetch('/api/usuarios', {
+      const response = await apiFetch('/api/usuarios', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -194,7 +195,7 @@ export default function UserManagement() {
       if (response.ok) {
         const newUser = await response.json();
         if (createData.tipo_usuario === 'familiar') {
-          const assignResponse = await fetch('/api/familiares/asignar', {
+          const assignResponse = await apiFetch('/api/familiares/asignar', {
             method: 'POST',
             headers: {
               'Authorization': `Bearer ${token}`,
@@ -375,3 +376,4 @@ export default function UserManagement() {
     </div>
   );
 }
+

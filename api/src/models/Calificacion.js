@@ -22,3 +22,4 @@ Actividad.hasOne(Calificacion, { foreignKey: 'actividad_id' });
 Paciente.hasMany(Calificacion, { foreignKey: 'paciente_id' });
 
 module.exports = Calificacion;
+

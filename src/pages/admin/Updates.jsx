@@ -8,3 +8,4 @@ export default function Updates() {
     </div>
   );
 }
+

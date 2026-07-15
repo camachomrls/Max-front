@@ -12,52 +12,52 @@ const PatientDashboard = () => {
   const { isDark, toggleTheme } = useTheme();
 
   const menuItems = [
-    { 
-      id: 'activities', 
-      title: 'ACTIVIDADES', 
-      icon: Activity, 
+    {
+      id: 'activities',
+      title: 'ACTIVIDADES',
+      icon: Activity,
       color: 'bg-accent-yellow',
       path: '/patient/activities'
     },
-    { 
-      id: 'emotions', 
-      title: 'EMOCIONES DEL DÍA', 
-      icon: Heart, 
+    {
+      id: 'emotions',
+      title: 'EMOCIONES DEL DÍA',
+      icon: Heart,
       color: 'bg-accent-orange',
       path: '/patient/emotions'
     },
-    { 
-      id: 'profile', 
-      title: 'PERFIL', 
-      icon: User, 
+    {
+      id: 'profile',
+      title: 'PERFIL',
+      icon: User,
       color: 'bg-accent-green',
       path: '/patient/profile'
     },
-    { 
-      id: 'medication', 
-      title: 'MEDICACIÓN', 
-      icon: null, 
+    {
+      id: 'medication',
+      title: 'MEDICACIÓN',
+      icon: null,
       color: 'bg-accent-gray',
       path: '/patient/medication'
     },
-    { 
-      id: 'appointments', 
-      title: 'CALENDARIO\nDE CITAS', 
-      icon: Calendar, 
+    {
+      id: 'appointments',
+      title: 'CALENDARIO\nDE CITAS',
+      icon: Calendar,
       color: 'bg-accent-purple',
       path: '/patient/appointments'
     },
-    { 
-      id: 'weight-tracking', 
-      title: 'VIGILANCIA\nDE PESO', 
-      icon: null, 
+    {
+      id: 'weight-tracking',
+      title: 'VIGILANCIA\nDE PESO',
+      icon: null,
       color: 'bg-accent-pink',
       path: '/patient/weight-tracking'
     },
-    { 
-      id: 'tlp-info', 
-      title: 'DATOS INTERESANTES\nSOBRE EL TLP', 
-      icon: BookOpen, 
+    {
+      id: 'tlp-info',
+      title: 'DATOS INTERESANTES\nSOBRE EL TLP',
+      icon: BookOpen,
       color: 'bg-accent-cyan',
       path: '/patient/tlp-info'
     },
@@ -65,8 +65,8 @@ const PatientDashboard = () => {
 
   return (
     <div className={`min-h-screen p-4 transition-colors duration-300 ${
-      isDark 
-        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800' 
+      isDark
+        ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800'
         : 'bg-gradient-to-br from-blue-50 via-white to-blue-50'
     }`}>
       <div className="max-w-4xl mx-auto">
@@ -85,8 +85,8 @@ const PatientDashboard = () => {
             <button
               onClick={toggleTheme}
               className={`p-2 rounded-lg transition-all duration-300 ${
-                isDark 
-                  ? 'bg-gray-600 hover:bg-gray-500 text-yellow-400' 
+                isDark
+                  ? 'bg-gray-600 hover:bg-gray-500 text-yellow-400'
                   : 'bg-gray-200 hover:bg-gray-300 text-gray-600'
               }`}
               title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
@@ -96,8 +96,8 @@ const PatientDashboard = () => {
             <button
               onClick={logout}
               className={`p-2 rounded-lg transition-colors duration-300 ${
-                isDark 
-                  ? 'text-white hover:text-red-400' 
+                isDark
+                  ? 'text-white hover:text-red-400'
                   : 'text-gray-700 hover:text-red-600'
               }`}
               title="Cerrar sesión"
@@ -162,3 +162,4 @@ const PatientDashboard = () => {
 };
 
 export default PatientDashboard;
+

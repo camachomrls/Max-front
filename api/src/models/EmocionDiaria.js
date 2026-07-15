@@ -19,3 +19,4 @@ EmocionDiaria.belongsTo(Paciente, { foreignKey: 'paciente_id' });
 Paciente.hasMany(EmocionDiaria, { foreignKey: 'paciente_id' });
 
 module.exports = EmocionDiaria;
+

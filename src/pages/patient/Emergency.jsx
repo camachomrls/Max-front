@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Mail, AlertTriangle } from 'lucide-react';
@@ -49,7 +50,7 @@ const Emergency = () => {
       fecha_emergencia: new Date().toISOString(),
     };
     try {
-      const res = await fetch('/api/emergencias', {
+      const res = await apiFetch('/api/emergencias', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -144,7 +145,7 @@ const Emergency = () => {
             </h2>
           </div>
           <p className="text-green-700">
-            Tu psicólogo/psiquiatra recibirá tu alerta y te contactará pronto. 
+            Tu psicólogo/psiquiatra recibirá tu alerta y te contactará pronto.
             Mientras tanto, te recomendamos realizar estas actividades para calmarte.
           </p>
         </div>
@@ -203,7 +204,7 @@ const Emergency = () => {
 
           <div className="mt-6 p-4 bg-blue-50 rounded-lg text-center">
             <p className="text-blue-800">
-              💙 Recuerda: Estás seguro/a. La ayuda está en camino. 
+              💙 Recuerda: Estás seguro/a. La ayuda está en camino.
               Enfócate en respirar y realizar estas actividades.
             </p>
           </div>
@@ -214,3 +215,4 @@ const Emergency = () => {
 };
 
 export default Emergency;
+

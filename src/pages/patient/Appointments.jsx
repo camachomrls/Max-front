@@ -1,3 +1,4 @@
+import apiFetch from '../../utils/api.js';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, Plus, Edit, Trash2 } from 'lucide-react';
@@ -18,9 +19,9 @@ const Appointments = () => {
 
   useEffect(() => {
     if (!user?.id) return;
-    
+
     if (isPatient) {
-      fetch(`/api/pacientes/usuario/${user.id}`, {
+      apiFetch(`/api/pacientes/usuario/${user.id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       })
         .then(res => res.ok ? res.json() : null)
@@ -37,7 +38,7 @@ const Appointments = () => {
 
   const loadCitas = (patientId = null) => {
     const url = patientId ? `/api/citas?paciente_id=${patientId}` : '/api/citas';
-    fetch(url, {
+    apiFetch(url, {
       headers: { 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.ok ? res.json() : [])
@@ -54,18 +55,16 @@ const Appointments = () => {
     const date = new Date(year, month, 1);
     const days = [];
     const firstDay = date.getDay();
-    
-    // Agregar días vacíos del mes anterior
+
     for (let i = 0; i < firstDay; i++) {
       days.push(null);
     }
-    
-    // Agregar días del mes
+
     while (date.getMonth() === month) {
       days.push(new Date(date));
       date.setDate(date.getDate() + 1);
     }
-    
+
     return days;
   };
 
@@ -97,7 +96,7 @@ const Appointments = () => {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`/api/citas/${id}`, {
+        apiFetch(`/api/citas/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         })
@@ -139,7 +138,6 @@ const Appointments = () => {
           )}
         </div>
 
-        {/* Selector de mes y año */}
         <div className="bg-white rounded-lg shadow-xl p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <button
@@ -173,14 +171,13 @@ const Appointments = () => {
             </button>
           </div>
 
-          {/* Calendario */}
           <div className="grid grid-cols-7 gap-2">
             {['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map(day => (
               <div key={day} className="text-center font-semibold text-gray-700 py-2">
                 {day}
               </div>
             ))}
-            
+
             {getDaysInMonth(selectedMonth, selectedYear).map((date, idx) => {
               if (!date) {
                 return <div key={`empty-${idx}`} className="aspect-square" />;
@@ -224,12 +221,11 @@ const Appointments = () => {
           </div>
         </div>
 
-        {/* Lista de citas del mes */}
         <div className="bg-white rounded-lg shadow-xl p-6">
           <h3 className="text-xl font-bold text-gray-800 mb-4">
             Citas de {months[selectedMonth]} {selectedYear}
           </h3>
-          
+
           {citas
             .filter(c => {
               const citaDate = new Date(c.fecha + 'T00:00:00');
@@ -257,21 +253,21 @@ const Appointments = () => {
                       <Clock size={18} className="text-primary" />
                       <span className="font-semibold text-gray-800">{cita.hora?.slice(0, 5)}</span>
                     </div>
-                    
+
                     {cita.motivo && (
                       <div className="mb-2">
                         <span className="font-semibold text-gray-700">Motivo: </span>
                         <span className="text-gray-600">{cita.motivo}</span>
                       </div>
                     )}
-                    
+
                     {cita.notas && (
                       <div className="mb-2">
                         <span className="font-semibold text-gray-700">Notas: </span>
                         <span className="text-gray-600">{cita.notas}</span>
                       </div>
                     )}
-                    
+
                     {!isPatient && cita.Paciente && (
                       <div className="mb-2">
                         <span className="font-semibold text-gray-700">Paciente: </span>
@@ -280,12 +276,12 @@ const Appointments = () => {
                         </span>
                       </div>
                     )}
-                    
+
                     <span className={`inline-block px-3 py-1 rounded-full text-sm border ${getStatusColor(cita.estado)}`}>
                       {cita.estado.charAt(0).toUpperCase() + cita.estado.slice(1)}
                     </span>
                   </div>
-                  
+
                   {!isPatient && (
                     <div className="flex gap-2">
                       <button
@@ -305,7 +301,7 @@ const Appointments = () => {
                 </div>
               </div>
             ))}
-          
+
           {citas.filter(c => {
             const citaDate = new Date(c.fecha + 'T00:00:00');
             return citaDate.getMonth() === selectedMonth && citaDate.getFullYear() === selectedYear;
@@ -321,3 +317,4 @@ const Appointments = () => {
 };
 
 export default Appointments;
+

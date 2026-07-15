@@ -38,8 +38,8 @@ const ProtectedRoute = ({ children, allowedType }) => {
   if (loading) {
     return (
       <div className={`min-h-screen flex items-center justify-center transition-colors duration-300 ${
-        isDark 
-          ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800' 
+        isDark
+          ? 'bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800'
           : 'bg-gradient-to-br from-blue-50 via-white to-blue-50'
       }`}>
         <div className={`text-xl font-semibold ${isDark ? 'text-white' : 'text-gray-800'}`}>Cargando...</div>
@@ -58,7 +58,6 @@ const ProtectedRoute = ({ children, allowedType }) => {
     if (userType === 'admin') return <Navigate to="/admin/dashboard" replace />;
     return <Navigate to="/" replace />;
   }
-              
 
   return children;
 };
@@ -244,7 +243,6 @@ function App() {
               }
             />
 
-            
             <Route path="/admin/users" element={<ProtectedRoute allowedType="admin"><UserManagement /></ProtectedRoute>} />
             <Route path="/admin/maintenance" element={<ProtectedRoute allowedType="admin"><Maintenance /></ProtectedRoute>} />
             <Route path="/admin/updates" element={<ProtectedRoute allowedType="admin"><Updates /></ProtectedRoute>} />
@@ -258,3 +256,4 @@ function App() {
   }
 
 export default App;
+

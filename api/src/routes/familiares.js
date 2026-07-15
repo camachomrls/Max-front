@@ -24,3 +24,4 @@ router.post('/asignar', authMiddleware, requireRole('admin', 'healthcare'), fami
 router.delete('/asignar/:id', authMiddleware, requireRole('admin', 'healthcare'), familiarCtrl.removeAssignment);
 
 module.exports = router;
+

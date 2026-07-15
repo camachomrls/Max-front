@@ -10,3 +10,4 @@ router.put('/:id', authMiddleware, requireRole('admin', 'healthcare'), emergenci
 router.delete('/:id', authMiddleware, requireRole('admin', 'healthcare'), emergenciaCtrl.remove);
 
 module.exports = router;
+
